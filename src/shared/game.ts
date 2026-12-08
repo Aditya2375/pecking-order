@@ -107,7 +107,14 @@ export function cleanHint(raw: unknown, items: readonly string[]): string | null
   const plain = low.replace(/[^a-z0-9@. ]/g, '');
   if (BLOCK.some((b) => plain.includes(b))) return null;
   if (/(.)\1{7,}/.test(t)) return null;
-  if (items.some((it) => it.length > 2 && low.includes(it.toLowerCase()))) return null;
+  // Card names are also checked with spaces and punctuation removed, so
+  // "r e d" or "r.e.d" cannot sneak a card name past the filter.
+  const squashed = plain.replace(/[^a-z0-9]/g, '');
+  for (const it of items) {
+    if (it.length <= 2) continue;
+    const needle = it.toLowerCase().replace(/[^a-z0-9]/g, '');
+    if (needle.length > 2 && (low.includes(it.toLowerCase()) || squashed.includes(needle))) return null;
+  }
   return t;
 }
 

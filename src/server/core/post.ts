@@ -4,7 +4,8 @@ import { dayNumber } from '../../shared/game';
 /** Creates today's post once per day per community. Returns null when it already exists. */
 export async function createDailyPost(): Promise<{ id: string; day: number } | null> {
   const day = dayNumber(Date.now());
-  const claim = await redis.set(`post:${day}`, 'pending', { nx: true });
+  // the claim expires so a crash between claim and post cannot block the day forever
+  const claim = await redis.set(`post:${day}`, 'pending', { nx: true, expiration: new Date(Date.now() + 60 * 60 * 1000) });
   if (!claim) return null;
   try {
     // no theme in the title: the theme is a clue that unlocks after the first try

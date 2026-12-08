@@ -210,6 +210,12 @@ void test('streak, rank and hint cleaning', () => {
   assert.equal(cleanHint('aaaaaaaaaaaa', items), null);
   assert.equal(cleanHint(5, items), null);
   assert.equal(cleanHint('line\nbreak here', items), 'line break here');
+  // card names cannot be smuggled past the filter with spaces or punctuation
+  assert.equal(cleanHint('b r e a d goes first', items), null);
+  assert.equal(cleanHint('b.r.e.a.d goes first', items), null);
+  assert.equal(cleanHint('br-ead goes first', items), null);
+  // ordinary clue words stay allowed
+  assert.equal(cleanHint('Count the letters twice', items), 'Count the letters twice');
   assert.equal(shareLine(3, [[true, false], [true, true]], true, BOARDS.std), 'Pecking Order #3 2/4  🟩⬜ / 🟩🟩');
   assert.equal(shareLine(3, [[false]], false, BOARDS.std), 'Pecking Order #3 X/4  ⬜');
   assert.equal(shareLine(3, [[true], [true]], true, BOARDS.xpt), 'Pecking Order Expert #3 2/3  🟩 / 🟩');

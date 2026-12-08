@@ -88,6 +88,8 @@ function Board({
 
   const onKeyDown = (card: number, pos: number, e: KeyboardEvent<HTMLDivElement>) => {
     if (disabled) return;
+    // let the arrow buttons keep their native keyboard activation
+    if ((e.target as HTMLElement).closest('button')) return;
     if (e.key === ' ' || e.key === 'Enter') {
       e.preventDefault();
       const next = grabbed === card ? null : card;

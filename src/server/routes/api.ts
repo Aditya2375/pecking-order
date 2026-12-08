@@ -89,7 +89,6 @@ api.post('/report', async (c) => {
 });
 
 /** Optional: post the player's result as a comment, only when they press the button. */
-/** Optional: post the player's result as a comment, only when they press the button. */
 api.post('/share', async (c) => {
   try {
     const a = await actor();

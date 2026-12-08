@@ -259,6 +259,7 @@ export function createService(store: Store, now: () => number = Date.now, seedOv
     const solved = correct.every(Boolean);
     if (n === 1) {
       await store.hIncrBy(k.stats(board, day), 'players', 1);
+      await store.expire(k.stats(board, day), TTL);
     }
     if (solved || n === cfg.tries) {
       if ((await store.hSetNX(uk, 'done', solved ? '1' : '0')) === 1) {

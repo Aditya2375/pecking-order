@@ -21,7 +21,7 @@ Six cards a day. One hidden rule decides their order. Four tries. Each try tells
 8. The share line (`Pecking Order #1 3/4 ■□□□□□ / …`) can be copied or posted as a comment, only when the player presses the button.
 
 ## Where things live
-- `src/server/core/puzzles.ts`: the 15 puzzles (rule, theme, nudge, items, values). Server-only.
+- `src/server/core/puzzles.ts`: the 32 puzzles (rule, theme, nudge, items, values). Server-only.
 - `src/server/core/service.ts`: every rule that touches stored data, plus the seed handling.
 - `src/shared/game.ts`: day math, shuffle, grading, streaks, hint cleaning, share line. Imported by server and tests, never by the client.
 - `src/shared/const.ts`: the only game module the client imports (sizes, limits).
